@@ -98,31 +98,13 @@ key to point at.
 knowledge entry leaves orphaned vectors that still match searches and return content that
 no longer exists — a search index pointing at nothing.
 
-### The `VECTOR(1536)` placeholder
+### The vector column
 
-`VECTOR(1536)` is a neutral spelling, not a real type. No engine implements it, and it is
-written this way so the template reads correctly on any of them. Substitute per engine:
-
-| Engine | Type to use |
-|---|---|
-| PostgreSQL with pgvector | `vector(1536)` — requires the extension, and an index (`ivfflat` or `hnsw`) on `embedding` for search to be fast |
-| MySQL 9+ | `VECTOR(1536)` — natively supported; also check the `distance` function names for your release |
-| SQLite | `BLOB` or `TEXT` holding a JSON array; search happens in the application, so expect to read candidate rows and compare in memory |
-| SQL Server | `VARBINARY(MAX)` or `VARCHAR(MAX)` of JSON — no native vector type |
-
-The dimension must match the model, and `1536` is the dimension of OpenAI's
-`text-embedding-3-small`, so treat it as an example rather than a default. `qwen3-embedding-8b`,
-named in the chat schema's own examples, produces 4096. If you change one model, every
-stored vector has to match the new width or the column will reject the write.
+`VECTOR(1536)` is a placeholder type. Replace it as
+[engine differences](../wiki/dialects/engine-differences.md#vector-type) describes.
 
 ### The index on `model_name`
 
 A vector search does not scan every vector and pick the nearest — it asks which model to
 search, then compares that model's vectors. Without this index every query compares
 across all models at once, and the answer mixes rankings that were never comparable.
-
-### What this schema does not do
-
-It does not enforce foreign keys itself. SQLite, among others, requires
-`PRAGMA foreign_keys = ON` per connection before it honours them, and a session that
-forgets will silently accept orphaned vectors. Check it at connection start.

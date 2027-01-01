@@ -76,9 +76,6 @@ an overwritten column, and why `ON DELETE CASCADE` is present. Restating those r
 here would produce two explanations to keep in step, and this vault's rule is one
 definition per table.
 
-The `VECTOR(1536)` placeholder carries the same caveat: substitute the real type per
-engine, and keep the dimension matched to the model.
-
 ### The composite index
 
 `idx_personal_knowledge_embeddings_model` is on `(account_type, account_id, model_name)`,
@@ -92,8 +89,3 @@ The schema does not restrict reads. Check that every query on these tables filte
 
 Deleting an account deletes its personal knowledge, and deleting a knowledge row deletes its
 vectors.
-
-As with the global tables, foreign keys are not self-enforcing. SQLite needs
-`PRAGMA foreign_keys = ON` per connection. Where that pragma is not set, deleting a
-personal knowledge row leaves its embeddings behind, and those vectors remain
-searchable.
