@@ -2,17 +2,19 @@
 
 Table structures for retrieval-augmented generation: versioned source text stored apart
 from the vectors generated from it, at two scopes — knowledge shared by every user, and
-knowledge belonging to one user.
+knowledge belonging to one account.
 
 Every table here is defined once, in exactly one template. The indexes below point at
 those definitions; they do not restate them.
+
+Both sets reference [`accounts`](../accounts/accounts.md), so create that first.
 
 ## Templates
 
 | Template | Tables | What it covers |
 |---|---|---|
 | [`global-knowledge.md`](global-knowledge.md) | `knowledge_contents`, `knowledge_embeddings` | Shared knowledge, versioned, with one vector per embedding model. The content/embedding split, the composite key, and the vector type are explained here. |
-| [`personal-knowledge.md`](personal-knowledge.md) | `personal_knowledge_contents`, `personal_knowledge_embeddings` | The same design scoped to a single user by `user_id`. Read the global template first — this one inherits its reasoning rather than repeating it. |
+| [`personal-knowledge.md`](personal-knowledge.md) | `personal_knowledge_contents`, `personal_knowledge_embeddings` | The same design scoped to a single account. Read the global template first — this one inherits its reasoning rather than repeating it. |
 
 ## The shape both sets share
 
