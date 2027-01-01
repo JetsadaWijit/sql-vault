@@ -1,7 +1,7 @@
 ---
 name: sql-vault-accounts
 description: Task record for the shared accounts tables and moving every template onto them.
-status: in-progress
+status: done
 ---
 
 # Shared accounts tables
@@ -12,9 +12,9 @@ Approved by the owner in advance, plan and merge.
 
 | # | Task | Branch | Files | PR |
 |---|---|---|---|---|
-| 1 | Accounts template | `feat/account` | `accounts/`, root `README.md`, this record | |
-| 2 | Move templates onto accounts | `feat/account-ownership` | `chat/`, `knowledge-base/`, READMEs | |
-| 3 | Release 1.0.0 | `release/1.0.0` | `wiki/logs/1/0/0/`, this record | |
+| 1 | Accounts template | `feat/account` | `accounts/`, root `README.md`, this record | #3 |
+| 2 | Move templates onto accounts | `feat/account-ownership` | `chat/`, `knowledge-base/`, READMEs | #4 |
+| 3 | Release 1.0.0 | `release/1.0.0` | `wiki/logs/1/0/0/`, this record | the `Release 1.0.0` pull request |
 
 ## Decisions
 
@@ -37,3 +37,7 @@ Added `accounts/` with `accounts` and `account_properties`, and listed it in the
 Personal knowledge, chat sessions and global knowledge now reference `accounts`. `user_id` is
 gone. Removed the claim that SQLite cascades only one level: SQLite 3.55 deleted a
 three-level chain with no orphans.
+
+### Task 3 — `release/1.0.0`
+
+Squash-merged #3 and #4, added the 1.0.0 changelog. Tag `v1.0.0` follows the merge. No CI creates tags.
