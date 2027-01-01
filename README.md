@@ -17,6 +17,9 @@ Data is organized into directories based on the type of system or feature (`{:ty
 ```text
 sql-vault/
 ├── README.md                    <-- Main index (You are here)
+├── accounts/                    <-- Shared owners of data: create these tables first
+│   ├── README.md                <-- Index for the accounts template
+│   └── accounts.md              <-- accounts, account_properties
 ├── knowledge-base/              <-- RAG tables: versioned text and vectors
 │   ├── README.md                <-- Index for the knowledge-base templates
 │   ├── global-knowledge.md      <-- knowledge_contents, knowledge_embeddings
@@ -33,6 +36,7 @@ sql-vault/
 
 | Category | Template | Tables |
 |---|---|---|
+| `accounts/` | [`accounts.md`](accounts/accounts.md) | `accounts`, `account_properties` |
 | `knowledge-base/` | [`global-knowledge.md`](knowledge-base/global-knowledge.md) | `knowledge_contents`, `knowledge_embeddings` |
 | `knowledge-base/` | [`personal-knowledge.md`](knowledge-base/personal-knowledge.md) | `personal_knowledge_contents`, `personal_knowledge_embeddings` |
 | `chat/` | [`session-messages.md`](chat/session-messages.md) | `chat_sessions`, `chat_messages` |
