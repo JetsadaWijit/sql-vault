@@ -12,15 +12,22 @@ integer that the embedding table can reference.
 The SQL is dialect-neutral. It avoids `AUTOINCREMENT`, which is SQLite-only, and the
 Explanation says how each engine generates the value instead.
 
+Create [`accounts`](../accounts/accounts.md) first.
+
 ## SQL Statement
 
 ```sql
 CREATE TABLE chat_sessions (
-    id         VARCHAR(36)  NOT NULL,
-    title      VARCHAR(255) NOT NULL DEFAULT 'New Chat',
-    created_at TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (id)
+    id           VARCHAR(36)  NOT NULL,
+    account_type VARCHAR(50)  NOT NULL,
+    account_id   VARCHAR(36)  NOT NULL,
+    title        VARCHAR(255) NOT NULL DEFAULT 'New Chat',
+    created_at   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    FOREIGN KEY (account_type, account_id)
+        REFERENCES accounts (account_type, account_id)
+        ON DELETE CASCADE
 );
 
 CREATE TABLE chat_messages (
@@ -32,6 +39,9 @@ CREATE TABLE chat_messages (
     PRIMARY KEY (id),
     FOREIGN KEY (session_id) REFERENCES chat_sessions (id) ON DELETE CASCADE
 );
+
+CREATE INDEX idx_chat_sessions_account
+    ON chat_sessions (account_type, account_id, updated_at);
 
 CREATE INDEX idx_chat_messages_session
     ON chat_messages (session_id, id);
@@ -47,7 +57,12 @@ session exists the moment the user opens a window. An auto-increment id would fo
 session to be created only on first message, which is a different and less useful
 lifetime.
 
-`title` defaults to `'New Chat'` so a session is insertable with nothing but an id. An
+`account_type` and `account_id` name the [account](../accounts/accounts.md) that owns the
+conversation: a user, a party, a clan, an agent. Deleting the account deletes its sessions.
+Messages belong to the account through their session, so they carry no account columns.
+`role` says who is speaking in the conversation, not which account owns it.
+
+`title` defaults to `'New Chat'` so a session is insertable with only an id and an owner. An
 untitled session that fails to insert because someone forgot a title is an annoying
 failure; a session called `New Chat` is a visible one the user can rename.
 

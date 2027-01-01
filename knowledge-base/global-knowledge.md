@@ -15,6 +15,8 @@ implements composite primary keys and `CREATE INDEX`, and it avoids every constr
 would tie it to one vendor. Where an engine needs different syntax, the difference is
 described in the Explanation rather than hidden in the statement.
 
+Create [`accounts`](../accounts/accounts.md) first.
+
 ## SQL Statement
 
 ```sql
@@ -22,8 +24,13 @@ CREATE TABLE knowledge_contents (
     knowledge_key VARCHAR(255) NOT NULL,
     version       INTEGER      NOT NULL,
     content       TEXT         NOT NULL,
+    account_type  VARCHAR(50),
+    account_id    VARCHAR(36),
     created_at    TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (knowledge_key, version)
+    PRIMARY KEY (knowledge_key, version),
+    FOREIGN KEY (account_type, account_id)
+        REFERENCES accounts (account_type, account_id)
+        ON DELETE SET NULL
 );
 
 CREATE TABLE knowledge_embeddings (
@@ -39,6 +46,9 @@ CREATE TABLE knowledge_embeddings (
 
 CREATE INDEX idx_knowledge_embeddings_model
     ON knowledge_embeddings (model_name);
+
+CREATE INDEX idx_knowledge_contents_account
+    ON knowledge_contents (account_type, account_id);
 ```
 
 ## Explanation
@@ -60,6 +70,11 @@ revision a full rewrite of a row that did not change.
 `created_at` defaults to the current timestamp so an insert never has to supply it. The
 default is written on the column rather than applied by the application, because a
 timestamp supplied by a client is a timestamp the client can get wrong.
+
+`account_type` and `account_id` record which [account](../accounts/accounts.md) published
+the row. They are not part of the key, because the knowledge is shared by everyone. Both are
+optional, and deleting the account sets them to `NULL` so the shared text survives. Set both
+or neither: a foreign key with one column `NULL` is not checked.
 
 ### `knowledge_embeddings` — the vectors
 

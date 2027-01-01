@@ -11,23 +11,20 @@ definitions rather than restating them.
 | Template | Tables | What it covers |
 |---|---|---|
 | [`session-messages.md`](session-messages.md) | `chat_sessions`, `chat_messages` | The conversation and its ordered messages. Covers the UUID session key, the cascading delete, and why `AUTOINCREMENT` is left to the per-engine table. |
-| [`message-embeddings.md`](message-embeddings.md) | `chat_message_embeddings` | Message vectors, one row per message per model. Covers the composite key, the vector type, and where the session cascade stops on SQLite. |
+| [`message-embeddings.md`](message-embeddings.md) | `chat_message_embeddings` | Message vectors, one row per message per model. Covers the composite key, the vector type, and the cascade. |
 
 ## The shape
 
-Three tables in a chain. `chat_sessions` holds conversations, `chat_messages` holds their
-contents, and `chat_message_embeddings` holds vectors for those messages. Each points at
-the one above it, and each deletes downward.
+Three tables in a chain under [`accounts`](../accounts/accounts.md). Each session belongs to
+an account, `chat_messages` holds its contents, and `chat_message_embeddings` holds vectors
+for those messages. Deleting any level deletes everything below it.
 
 ```
-chat_sessions
-    └── chat_messages        ON DELETE CASCADE
-            └── chat_message_embeddings   ON DELETE CASCADE
+accounts
+    └── chat_sessions                        ON DELETE CASCADE
+            └── chat_messages                ON DELETE CASCADE
+                    └── chat_message_embeddings   ON DELETE CASCADE
 ```
-
-The last step is the one to check on your engine — on SQLite the cascade does not reach
-it, and the failure is silent. See
-[`message-embeddings.md`](message-embeddings.md) § The cascade.
 
 ## Where this matches the knowledge base
 
@@ -50,7 +47,7 @@ not restated here, and this template does not restate it either.
   [`message-embeddings.md`](message-embeddings.md) § The vector column, and the width
   must match your embedding model.
 - **Foreign keys need enabling per connection** on SQLite — `PRAGMA foreign_keys = ON`.
-  Without it neither cascade in the diagram above happens.
+  Without it no cascade in the diagram above happens.
 - **`chat_sessions.updated_at` is not maintained by this schema.** It has to be set by the
   application or a trigger; see
   [`session-messages.md`](session-messages.md) § `chat_sessions`.
