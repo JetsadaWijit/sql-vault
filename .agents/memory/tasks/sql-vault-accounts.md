@@ -31,3 +31,9 @@ Approved by the owner in advance, plan and merge.
 ### Task 1 — `feat/account`
 
 Added `accounts/` with `accounts` and `account_properties`, and listed it in the root README.
+
+### Task 2 — `feat/account-ownership`
+
+Personal knowledge, chat sessions and global knowledge now reference `accounts`. `user_id` is
+gone. Removed the claim that SQLite cascades only one level: SQLite 3.55 deleted a
+three-level chain with no orphans.

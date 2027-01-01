@@ -51,7 +51,8 @@ design, the second refers to the first rather than restating it.
 
 The SQL is written to be dialect-neutral: it uses no vendor-specific syntax, so a template
 reads the same on any engine and runs as written on any engine that supports composite
-primary keys. Two constructs have no portable form and are handled deliberately:
+primary keys. Create the [`accounts/`](accounts/) tables first, because other templates
+reference them. Two constructs have no portable form and are handled deliberately:
 
 *   **`VECTOR(1536)`** is a placeholder, not a real type. Each template carries a table of
     the real type per engine, and the width must match your embedding model.
@@ -59,8 +60,8 @@ primary keys. Two constructs have no portable form and are handled deliberately:
     per-engine spelling (`AUTOINCREMENT`, `GENERATED ALWAYS AS IDENTITY`, `AUTO_INCREMENT`,
     `IDENTITY`) in the template's Explanation.
 
-Each template also notes what its schema does *not* enforce — foreign keys need enabling
-per connection on SQLite, and some cascades stop short.
+Each template also notes what its schema does *not* enforce, such as foreign keys needing to
+be enabled per connection on SQLite.
 
 ---
 

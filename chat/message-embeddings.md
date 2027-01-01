@@ -72,16 +72,8 @@ query unless you narrow it first.
 ### The cascade
 
 `ON DELETE CASCADE` on `message_id` removes a message's vectors when the message is
-deleted. It also fires when the message goes because its **session** was deleted, but
-only where the engine supports cascading deletes more than one level deep — PostgreSQL
-and MySQL do, SQLite does not.
-
-On SQLite, deleting a session cascades to `chat_messages` and stops there, leaving this
-table's rows orphaned with a `message_id` that no longer resolves. Nothing in the schema
-prevents it, and nothing reports it. The two ways out are a `DELETE FROM
-chat_message_embeddings WHERE message_id IN (SELECT id FROM chat_messages WHERE
-session_id = ?)` before deleting the session, or triggers. Check which engine you are on
-before assuming the cascade reached this table.
+deleted. Cascades chain, so deleting a session, or the account that owns it, also reaches
+this table.
 
 ### The index
 
