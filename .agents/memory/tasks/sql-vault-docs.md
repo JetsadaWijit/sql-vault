@@ -1,7 +1,7 @@
 ---
 name: sql-vault-docs
 description: Task record for giving each documented fact one home under wiki/.
-status: in-progress
+status: done
 ---
 
 # One home for each documented fact
@@ -24,3 +24,7 @@ Approved by the owner, plan and merge.
 
 Added the engine differences and writing templates pages. Cut the root README to an overview
 and removed text repeated across templates. No SQL changed.
+
+### Task 2 — `release/1.0.1`
+
+Squash-merged #6 and added the 1.0.1 changelog. The owner pushes tag `v1.0.1`.
