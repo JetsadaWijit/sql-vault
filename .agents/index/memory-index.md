@@ -17,6 +17,7 @@ untracked scratch and are deleted when the work lands.
 |---|---|---|
 | [`tasks/sql-vault-templates.md`](tasks/sql-vault-templates.md) | The first batch of vault templates: four RAG knowledge tables and two chat tables, written as portable SQL inside Markdown. | done |
 | [`tasks/sql-vault-accounts.md`](tasks/sql-vault-accounts.md) | Shared accounts tables, and every template moved onto them. | done |
+| [`tasks/sql-vault-docs.md`](tasks/sql-vault-docs.md) | Documentation facts given one home under `wiki/`. | in progress |
 
 ## Decisions
 

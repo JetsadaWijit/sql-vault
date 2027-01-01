@@ -48,26 +48,8 @@ cheap way to find the duplicates afterwards.
 
 ### The vector column
 
-`embedding` is written `VECTOR(1536)`, which is a placeholder rather than a real type:
-no engine implements that spelling. Substitute per engine, and match the width to the
-model you actually use.
-
-| Engine | Type to use |
-|---|---|
-| PostgreSQL with pgvector | `vector(1536)` — needs the extension, plus an `ivfflat` or `hnsw` index on `embedding` for search to be fast |
-| MySQL 9+ | `VECTOR(1536)` — natively supported |
-| SQLite | `BLOB` or `TEXT` holding a JSON array; comparison happens in the application |
-| SQL Server | `VARBINARY(MAX)` or `VARCHAR(MAX)` of JSON — no native vector type |
-
-`1536` is the dimension of `openai/text-embedding-3-small`, which is why it appears
-throughout this vault. `qwen/qwen3-embedding-8b` produces 4096, so a project using it
-must widen every vector column to match — a mismatch is rejected by the column rather
-than silently truncated, which is the better failure.
-
-`TEXT` is what the source schema specified, and it is a defensible choice: a JSON array
-is portable across every engine including the ones with no vector type at all. The cost
-is that distance comparison moves into the application, and a full scan of the table per
-query unless you narrow it first.
+`embedding` is a placeholder type. Replace it as
+[engine differences](../wiki/dialects/engine-differences.md#vector-type) describes.
 
 ### The cascade
 
@@ -86,9 +68,3 @@ Note what this index cannot do: it narrows by model, not by session. Finding the
 embeddings for one conversation means joining through `chat_messages` on `session_id`,
 which uses the index in
 [`session-messages.md`](session-messages.md) § `chat_messages`.
-
-### Foreign keys are not self-enforcing
-
-SQLite requires `PRAGMA foreign_keys = ON` per connection before it honours any
-`FOREIGN KEY` in this schema. Without it, the cascade described above does not happen at
-all and orphaned vectors accumulate silently.

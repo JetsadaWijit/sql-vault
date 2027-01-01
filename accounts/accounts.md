@@ -58,5 +58,5 @@ Do not store passwords or other secrets here in plain text.
 ### Cascade
 
 Deleting an account deletes its properties, and also the rows that other templates cascade
-from `accounts`: chat sessions and personal knowledge. On SQLite, set
-`PRAGMA foreign_keys = ON` on every connection, or no foreign key is checked.
+from `accounts`: chat sessions and personal knowledge. SQLite needs
+[foreign keys enabled](../wiki/dialects/engine-differences.md#foreign-keys-on-sqlite).
